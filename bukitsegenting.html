@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Segenting Lighthouse - Discover Batu Pahat</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root { 
+      --cream: #F8F4EE; --ink: #1A1A18; --rust: #B5451B; --sage: #7A8C6E; 
+      --tan: #D4C5A9; --muted: #7A7060; --white: #FFFFFF; 
+      --transition: all 0.3s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body { 
+      font-family: 'DM Sans', sans-serif; 
+      background: var(--cream); 
+      color: var(--ink); 
+      line-height: 1.6; 
+      padding-bottom: 80px; /* Space for mobile sticky bar */
+    }
+
+    /* Accessibility & Focus */
+    a:focus, button:focus { outline: 2px solid var(--rust); outline-offset: 4px; }
+
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 3rem; background: var(--white); border-bottom: 1px solid var(--tan); position: sticky; top: 0; z-index: 1000; }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--ink); text-decoration: none; }
+    .nav-logo span { color: var(--rust); }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 2rem 2rem 4rem 2rem; }
+
+    .breadcrumb { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 2rem; }
+    .breadcrumb a { color: var(--muted); text-decoration: none; transition: var(--transition); }
+    .breadcrumb a:hover { color: var(--rust); }
+    .breadcrumb span { color: var(--rust); }
+
+    /* Hero Section */
+    .header-section { margin-bottom: 2.5rem; }
+    .header-section h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 400; line-height: 1.1; margin-bottom: 1rem; }
+    .hero-intro { font-size: 1.15rem; color: var(--muted); max-width: 800px; font-weight: 300; }
+    .section-tag { display: inline-block; background: var(--sage); color: var(--white); padding: 0.3rem 1rem; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; margin-top: 1rem; }
+
+    /* Gallery */
+    .media-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; margin: 2.5rem 0; height: 500px; }
+    .main-img, .img-box { position: relative; overflow: hidden; border-radius: 4px; background: #ddd; }
+    .side-imgs { display: grid; grid-template-rows: 1fr 1fr; gap: 1rem; }
+    img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; }
+    .media-grid div:hover img { transform: scale(1.05); }
+
+    /* Quick Facts */
+    .quick-facts { 
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); 
+      gap: 1.5rem; background: var(--white); padding: 2.5rem; 
+      border: 1px solid var(--tan); margin-bottom: 4rem; 
+    }
+    .fact-card h4 { font-size: 0.7rem; text-transform: uppercase; color: var(--rust); letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+    .fact-card p { font-size: 1rem; font-weight: 500; color: var(--ink); }
+
+    /* Content Layout */
+    .content-grid { display: grid; grid-template-columns: 1.8fr 1fr; gap: 4rem; }
+    .intro-text h2, .faq-section h2, .related-section h2 { font-family: 'Playfair Display', serif; margin-bottom: 1.5rem; font-size: 2rem; }
+    .intro-text p { margin-bottom: 1.2rem; color: var(--muted); font-size: 1.05rem; }
+
+    /* Sidebar & Buttons */
+    .sidebar-info { position: sticky; top: 120px; height: fit-content; }
+    .sidebar-card { background: var(--white); padding: 2.5rem; border: 1px solid var(--tan); display: flex; flex-direction: column; gap: 1rem; }
+    
+    .btn { 
+      width: 100%; min-height: 50px; padding: 1rem; display: flex; align-items: center; justify-content: center; 
+      text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.15em; cursor: pointer; 
+      border: 1px solid var(--ink); transition: var(--transition); text-decoration: none; font-weight: 700;
+    }
+    .btn-primary { background: var(--ink); color: var(--white); }
+    .btn-primary:hover { background: var(--rust); border-color: var(--rust); }
+    .btn-outline { background: transparent; color: var(--ink); }
+    .btn-outline:hover { background: var(--cream); }
+    .btn-saved { background: var(--sage); color: var(--white); border-color: var(--sage); }
+
+    /* FAQ Accordion */
+    .faq-container { margin-top: 2rem; border-top: 1px solid var(--tan); }
+    .faq-item { border-bottom: 1px solid var(--tan); }
+    .faq-question { 
+      width: 100%; text-align: left; padding: 1.5rem 0; background: none; border: none; 
+      font-family: 'Playfair Display', serif; font-size: 1.25rem; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; color: var(--ink);
+    }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; color: var(--muted); }
+    .faq-answer p { padding-bottom: 1.5rem; font-size: 0.95rem; }
+    .faq-item.active .faq-answer { max-height: 300px; }
+    .faq-question::after { content: '+'; color: var(--rust); font-size: 1.5rem; }
+    .faq-item.active .faq-question::after { content: '−'; }
+
+    /* Related Places */
+    .related-section { margin-top: 6rem; padding-top: 4rem; border-top: 1px solid var(--tan); }
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2.5rem; }
+    .place-card { background: var(--white); border: 1px solid var(--tan); transition: var(--transition); display: flex; flex-direction: column; }
+    .place-card:hover { transform: translateY(-8px); box-shadow: 0 15px 30px rgba(0,0,0,0.05); }
+    .place-thumb { height: 220px; overflow: hidden; background: #eee; }
+    .place-content { padding: 1.5rem; flex-grow: 1; }
+    .place-content h3 { font-family: 'Playfair Display', serif; margin-bottom: 0.75rem; font-size: 1.4rem; }
+    .place-content p { font-size: 0.9rem; color: var(--muted); margin-bottom: 1.5rem; }
+    .place-links { display: flex; gap: 1.5rem; border-top: 1px solid var(--cream); padding-top: 1rem; margin-top: auto; }
+    .place-links a { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; text-decoration: none; color: var(--rust); font-weight: 700; }
+
+    /* Sticky Mobile Bar */
+    .mobile-actions { 
+      display: none; position: fixed; bottom: 0; left: 0; right: 0; 
+      background: var(--white); border-top: 1px solid var(--tan); 
+      padding: 1rem; z-index: 1001; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem;
+    }
+
+    /* Back to Top */
+    #backToTop {
+      position: fixed; bottom: 100px; right: 30px; width: 50px; height: 50px;
+      background: var(--ink); color: var(--white); border: none; border-radius: 50%;
+      cursor: pointer; display: none; align-items: center; justify-content: center; z-index: 99;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2); transition: var(--transition);
+    }
+
+    /* Reviews */
+    .review-card { background: var(--white); padding: 2rem; margin-bottom: 1rem; border-left: 4px solid var(--rust); }
+    .reviewer-name { font-weight: 700; color: var(--ink); }
+    .stars { color: var(--rust); margin-left: 0.5rem; }
+
+    @media (max-width: 768px) {
+      .container { padding: 1rem 1.5rem; }
+      .media-grid { grid-template-columns: 1fr; height: auto; }
+      .main-img { height: 250px; }
+      .side-imgs { display: none; }
+      .content-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .sidebar-info { position: static; }
+      .mobile-actions { display: grid; }
+      .quick-facts { grid-template-columns: 1fr 1fr; padding: 1.5rem; }
+      .header-section h1 { font-size: 2.8rem; }
+      nav { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="discvoverBP.html" class="nav-logo">Batu <span>Pahat</span></a>
+</nav>
+
+<div class="container">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="discvoverBP.html">Home</a> / <a href="#">Hiking</a> / <span>Segenting Lighthouse</span>
+  </nav>
+
+  <header class="header-section">
+    <h1>Tanjung Telaga – Segenting Lighthouse</h1>
+    <p class="hero-intro">Experience the ultimate coastal trek where the Straits of Melaka meet the lush Johor jungle. This breathtaking trail winds from the golden sands of Tanjung Telaga beach up to the historic lighthouse summit.</p>
+    <span class="section-tag">Coastal Trail • Scenic Vistas</span>
+  </header>
+
+  <section class="media-grid" aria-label="Image Gallery">
+    <div class="main-img">
+      <img src="https://i.ytimg.com/vi/ddXN6Xtatpw/maxresdefault.jpg?sqp=-oaymwEmCIAKENAF8quKqQMa8AEB-AH-CYAC0AWKAgwIABABGFAgZSg2MA8=&rs=AOn4CLBJmR2d-1cy_zl-7-NJfSu0gtaTiQ" alt="View of the Segenting Lighthouse at the summit">
+    </div>
+    <div class="side-imgs">
+      <div class="img-box"><img src="https://i.ytimg.com/vi/3VHOCo5xGu8/maxresdefault.jpg?sqp=-oaymwEmCIAKENAF8quKqQMa8AEB-AH-CYAC0AWKAgwIABABGE8gZSgzMA8=&rs=AOn4CLCfeZ087j58VwzSGjfCM9jh5lO00Q" alt="Coastal shore views along the trail"></div>
+      <div class="img-box"><img src="https://i.ytimg.com/vi/Cuic7GoHhLY/maxresdefault.jpg?sqp=-oaymwEmCIAKENAF8quKqQMa8AEB-AH-CYAC0AWKAgwIABABGGUgVShFMA8=&rs=AOn4CLDq72PjEhb4NHIyueOdwhVyQH2Hzw" alt="Forest trail section leading to the peak"></div>
+    </div>
+  </section>
+
+  <section class="quick-facts" aria-label="Key Information">
+    <div class="fact-card">
+      <h4>Difficulty</h4>
+      <p>Easy</p>
+    </div>
+    <div class="fact-card">
+      <h4>Elevation</h4>
+      <p>57m Gain</p>
+    </div>
+    <div class="fact-card">
+      <h4>Duration</h4>
+      <p>1 - 2 Hours</p>
+    </div>
+    <div class="fact-card">
+      <h4>Best Time</h4>
+      <p>Sunset, Sunrise</p>
+    </div>
+    <div class="fact-card">
+      <h4>Best For</h4>
+      <p>Beginners</p>
+    </div>
+  </section>
+
+  <div class="content-grid">
+    <article class="intro-text">
+      <h2>About the Trail</h2>
+      <p>Starting from the serene Minyak Beku coast, the Segenting Lighthouse trail is a unique hybrid experience. You'll begin with the sound of crashing waves before entering a well-shaded forest path.</p>
+      <p>The trail is relatively short but offers some of the most rewarding photography spots in Batu Pahat. Camping enthusiasts often frequent the route for its quiet shoreline spots and the cool evening breeze.</p>
+
+      <section class="reviews-section">
+        <h2>What Visitors Say</h2>
+        <div class="review-card">
+          <div class="review-header">
+            <span class="reviewer-name">Sarah Tan</span>
+            <span class="stars">★★★★★</span>
+          </div>
+          <p>"The best of both worlds. You get the sea breeze and the forest trek all in one hike."</p>
+        </div>
+      </section>
+
+      <section class="faq-section">
+        <h2>Common Questions</h2>
+        <div class="faq-container">
+          <div class="faq-item">
+            <button class="faq-question">Is Bukit Segenting suitable for beginners?</button>
+            <div class="faq-answer">
+              <p>Absolutely. With only 57m elevation gain, it is one of the most accessible trails in the region, perfect for casual walkers and first-time hikers.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">What is the best time to go to the park?</button>
+            <div class="faq-answer">
+              <p>Sunrise offers a calm, misty ocean view, while sunset provides a dramatic golden backdrop behind the lighthouse. Both are much cooler than mid-day.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">Do I need hiking shoes?</button>
+            <div class="faq-answer">
+              <p>While the trail is easy, light hiking shoes or sneakers with good traction are recommended as coastal rocks and jungle roots can be uneven.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">Is it suitable for photography?</button>
+            <div class="faq-answer">
+              <p>It is arguably the best spot for photography in Batu Pahat, offering both dramatic coastal cliffs and the iconic lighthouse structure.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">Is there any entrance fee?</button>
+            <div class="faq-answer">
+              <p>No, the trail and beach area are free and open to the public.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <aside class="sidebar-info">
+      <div class="sidebar-card">
+        <div class="info-item">
+          <span class="info-label">Location</span>
+          <p style="font-size: 0.9rem;">Kampung Minyak Beku, 83200 Senggarang, Johor Darul Ta'zim</p>
+        </div>
+        
+        <a href="https://maps.app.goo.gl/hnHVfvgecYev53588" target="_blank" class="btn btn-primary">Open in Google Maps</a>
+        <button id="saveBtn" class="btn btn-outline" onclick="handleSave()">Save to Favorites</button>
+        <button class="btn btn-outline" onclick="handleShare()">Share This Place</button>
+      </div>
+    </aside>
+  </div>
+
+  <section class="related-section">
+    <h2>Nearby Adventures</h2>
+    <div class="related-grid">
+      <div class="place-card">
+        <div class="place-thumb"><img src="https://assets.bharian.com.my/images/articles/08gngbng.transformed.jpg"></div>
+        <div class="place-content">
+          <h3>Bukit Banang</h3>
+          <p>The highest peak in the area, offering a challenging climb and panoramic town views.</p>
+          <div class="place-links">
+            <a href="#">Explore</a>
+            <a href="#">View Map</a>
+          </div>
+        </div>
+      </div>
+      <div class="place-card">
+        <div class="place-thumb"><img src="https://cdn.libur.com.my/2021/08/389838.jpeg"></div>
+        <div class="place-content">
+          <h3>Hutan Lipur Soga Perdana</h3>
+          <p>A lush nature reserve perfect for jungle trekking and observing local wildlife.</p>
+          <div class="place-links">
+            <a href="#">Explore</a>
+            <a href="#">View Map</a>
+          </div>
+        </div>
+      </div>
+      <div class="place-card">
+        <div class="place-thumb"><img src="https://i.ytimg.com/vi/vOOjvXSPG-8/maxresdefault.jpg" alt="Bukit Penggaram Summit"></div>
+        <div class="place-content">
+          <h3>Bukit Penggaram</h3>
+          <p>Known for its iconic summit boulder and community-maintained rope trails.</p>
+          <div class="place-links">
+            <a href="#">Explore</a>
+            <a href="#">View Map</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<button id="backToTop" title="Back to top" onclick="window.scrollTo(0,0)">↑</button>
+
+<div class="mobile-actions">
+  <a href="https://maps.app.goo.gl/hnHVfvgecYev53588" class="btn btn-primary">Map</a>
+  <button id="saveBtnMob" class="btn btn-outline" onclick="handleSave()">Save</button>
+  <button class="btn btn-outline" onclick="handleShare()">Share</button>
+</div>
+
+<footer style="background: var(--ink); color: rgba(255,255,255,0.4); padding: 4rem 2rem; text-align: center;">
+  <p>© 2026 Batu Pahat Tourism. Developed for BIW 20303.</p>
+</footer>
+
+<script>
+  const placeName = "Bukit Segenting";
+
+  // Accordion Logic
+  document.querySelectorAll('.faq-question').forEach(button => {
+    button.addEventListener('click', () => {
+      const faqItem = button.parentElement;
+      faqItem.classList.toggle('active');
+    });
+  });
+
+  // LocalStorage logic
+  function checkSaved() {
+    const saved = JSON.parse(localStorage.getItem('fav_hiking') || '[]');
+    const btns = [document.getElementById('saveBtn'), document.getElementById('saveBtnMob')];
+    if (saved.includes(placeName)) {
+      btns.forEach(btn => {
+        btn.innerText = "Saved";
+        btn.classList.add('btn-saved');
+      });
+    }
+  }
+
+  function handleSave() {
+    let saved = JSON.parse(localStorage.getItem('fav_hiking') || '[]');
+    const btns = [document.getElementById('saveBtn'), document.getElementById('saveBtnMob')];
+
+    if (!saved.includes(placeName)) {
+      saved.push(placeName);
+      localStorage.setItem('fav_hiking', JSON.stringify(saved));
+      btns.forEach(btn => {
+        btn.innerText = "Saved";
+        btn.classList.add('btn-saved');
+      });
+    } else {
+      saved = saved.filter(i => i !== placeName);
+      localStorage.setItem('fav_hiking', JSON.stringify(saved));
+      btns.forEach(btn => {
+        btn.innerText = (btn.id === 'saveBtnMob') ? "Save" : "Save to Favorites";
+        btn.classList.remove('btn-saved');
+      });
+    }
+  }
+
+  // Share Logic
+  async function handleShare() {
+    const data = {
+      title: 'Segenting Lighthouse - Batu Pahat',
+      text: 'Check out this coastal trail!',
+      url: window.location.href
+    };
+    if (navigator.share) {
+      try { await navigator.share(data); } catch (e) {}
+    } else {
+      navigator.clipboard.writeText(window.location.href);
+      alert('Link copied to clipboard!');
+    }
+  }
+
+  // Scroll logic
+  window.onscroll = function() {
+    const btt = document.getElementById("backToTop");
+    if (document.body.scrollTop > 400 || document.documentElement.scrollTop > 400) {
+      btt.style.display = "flex";
+    } else {
+      btt.style.display = "none";
+    }
+  };
+
+  checkSaved();
+</script>
+
+</body>
+</html>

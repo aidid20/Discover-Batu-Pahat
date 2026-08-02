@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Review your saved Batu Pahat trails, food places, cafes, hotels, shopping spots, and family attractions.">
+  <link rel="canonical" href="savedplaces.html">
+  <meta property="og:title" content="Saved Places - Discover Batu Pahat">
+  <meta property="og:description" content="Review your saved Batu Pahat trails, food places, cafes, hotels, shopping spots, and family attractions.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="savedplaces.html">
+  <meta property="og:image" content="fd.jpg"><link rel="icon" href="fd.jpg">
+  <title>Saved Places - Discover Batu Pahat</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="discover.css">
+  <link rel="stylesheet" href="shared-nav.css">
+</head>
+
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <nav class="site-nav" aria-label="Primary navigation">
+    <a href="discoverBP.html" class="nav-logo">Discover <em class="brand-accent">Batu Pahat</em></a>
+    <button type="button" class="nav-toggle" aria-label="Open navigation menu" aria-controls="primaryNav"
+      aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </button>
+    <ul id="primaryNav" class="nav-links">
+      <li><a href="discoverBP.html#hiking">Hiking</a></li>
+      <li><a href="discoverBP.html#restaurants">Restaurants</a></li>
+      <li><a href="discoverBP.html#cafes">Cafes</a></li>
+      <li><a href="discoverBP.html#hotels">Hotels</a></li>
+      <li><a href="discoverBP.html#shopping">Shopping</a></li>
+      <li><a href="discoverBP.html#family">Family</a></li>
+      <li><a href="discoverBP.html#plan">Plan</a></li>
+      <li><a href="savedplaces.html" class="active" aria-current="page">Saved</a></li>
+    </ul>
+  </nav>
+
+  <main id="main-content" tabindex="-1">
+    <section class="saved-hero">
+      <div class="hero-tag">Your Batu Pahat List</div>
+      <h1>Saved Places</h1>
+      <p>Review the trails, restaurants, cafes, hotels, shopping spots, and family attractions you saved while browsing.</p>
+      <div class="hero-cta">
+        <a href="discoverBP.html" class="btn-primary">Back to Discover</a>
+        <a href="discoverBP.html#plan" class="btn-primary">Plan My Trip</a>
+      </div>
+    </section>
+
+    <section class="saved-section" aria-labelledby="savedPlacesHeading">
+      <div class="section-header">
+        <div>
+          <div class="section-tag">LocalStorage</div>
+          <h2 id="savedPlacesHeading">Your Shortlist</h2>
+        </div>
+        <p id="savedPlacesCount" class="section-desc" aria-live="polite">0 saved places</p>
+      </div>
+
+      <p id="savedPlacesEmpty" class="saved-empty">No saved places yet. Open a place page and use Save to Favorites to build your shortlist.</p>
+      <div id="savedPlacesGrid" class="saved-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="logo"><span>Johor</span> Tourism</div>
+    <p>Johor, Malaysia &middot; Discover the hidden gem of the south.</p>
+  </footer>
+
+  <script src="places-data.js"></script>
+  <script src="shared-nav.js"></script>
+  <script src="discover.js"></script>
+</body>
+
+</html>
